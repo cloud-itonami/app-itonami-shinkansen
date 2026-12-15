@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-shinkansen-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiShinkansen",
+  "ontologySha256": "14f80bf5264251e551bbe50ac90ddea591f41c66005aa68a866d0a745ee0acd7",
+  "ontologyMetadataSha256": "d76747893ccf87142cd21c946ab6bde1d9786bfadaff918bee6bb900a4082a7c",
+  "sdkTreeSha256": "b7c8093eda33b932e5c6160901747306faaa252b7e8e4fa23e2bbc51784cb8d9",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "7b71de8518b4c7671611fd8c618c9970b2fd0e462833d7b9fae2d368554db05f"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "6a45a30b05cca23aea7fd8108d6631d991e23ddf5c2ac89f75cc9855a165113f"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "90675757b6fec25b47591e93d3645564304c07f8c62f1bc70b8b63575cde7c52"
+    },
+    {
+      "path": "sdk/ontology/actions/assignCrewMember.ts",
+      "sha256": "3f13610b3c2a13e4e5faf6a783ee988c2b5b57a7fcf547e4482444401b8fceb9"
+    },
+    {
+      "path": "sdk/ontology/actions/deactivateTrackSegment.ts",
+      "sha256": "7a733be89210e63063d98c28ca53acf18600518384102f1b058f42dec61750a8"
+    },
+    {
+      "path": "sdk/ontology/actions/logMaintenanceEvent.ts",
+      "sha256": "ba3c2ced0b32b0f4d09ea9d85b94458bd1038e859e208c80e2612c598b3e02ec"
+    },
+    {
+      "path": "sdk/ontology/actions/registerRollingStock.ts",
+      "sha256": "ae30ba67bb79ae45b82e0c341bf667f211706fae65f7f2020d2f24b740dba262"
+    },
+    {
+      "path": "sdk/ontology/actions/updateServiceStatus.ts",
+      "sha256": "95d64f0fe417f180a8da29016cebe6ac1d0d41d1cc39810aa42cf747019f8526"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "d9beca35f39cf18b707a8214dbee1cec0067d33ab71a9844c72f52b5e2a6899a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "678eeee1d15591f6d064ec348446f65c71c0496c3a5a2de2e3c4abb14e8d95f3"
+    },
+    {
+      "path": "sdk/ontology/objects/MaintenanceRecord.ts",
+      "sha256": "bbd68793415fcac9208bb4fd876b70a869cef0ee2df8aa92026d235d66baa5fa"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorAssignment.ts",
+      "sha256": "bdf47100bd1b776df739e1808bbe46235ad2bdc960c6de8a91c9439a926accc5"
+    },
+    {
+      "path": "sdk/ontology/objects/RollingStock.ts",
+      "sha256": "de3afb8c53f10e54a9f8514b15364b234fa39486a2512dbb354db986d6dc7b86"
+    },
+    {
+      "path": "sdk/ontology/objects/ServiceSchedule.ts",
+      "sha256": "052a016141a568852bb4914f5d8c7e09fec3044d810a068a0cad1e54f25267fb"
+    },
+    {
+      "path": "sdk/ontology/objects/StationFacility.ts",
+      "sha256": "f3b17bea5ae077a0b8388717bdc119bfc087144f8482739dbefd6bc1ef51a6e5"
+    },
+    {
+      "path": "sdk/ontology/objects/TrackSegment.ts",
+      "sha256": "9dd7b25a17248ec118b715a9ace7a21b7ed6ae3834040f0744d59ef897bf6270"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
