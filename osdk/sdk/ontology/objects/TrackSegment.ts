@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ServiceSchedule } from './ServiceSchedule.js';
-import type { StationFacility } from './StationFacility.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +17,34 @@ import type {
 
 export namespace TrackSegment {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'destinationStation'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isElectrified'
     | 'lengthKm'
     | 'maxSpeedKmh'
+    | 'ontologyVerificationState'
     | 'originStation'
+    | 'repositoryAnchorId'
     | 'segmentCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly servedSegments: StationFacility.ObjectSet;
-    readonly traversedSegments: $SingleLinkAccessor<ServiceSchedule>;
+    readonly serviceSchedules: $SingleLinkAccessor<ServiceSchedule>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,6 +84,12 @@ export namespace TrackSegment {
     /**
      *   property status: active
      *
+     *   display name: 'IsElectrified'
+     */
+    readonly isElectrified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'LengthKm'
      */
     readonly lengthKm: $PropType['double'] | undefined;
@@ -88,9 +102,21 @@ export namespace TrackSegment {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OriginStation'
      */
     readonly originStation: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +165,7 @@ export interface TrackSegment extends $ObjectTypeDefinition {
     strictProps: TrackSegment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TrackSegment';
-    description: 'A named segment of the Shinkansen rail network between two stations.';
+    description: 'A named segment of Shinkansen track between two stations or junctions.';
     displayName: 'Track Segment';
     icon: {
       type: 'blueprint';
@@ -148,19 +174,24 @@ export interface TrackSegment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      servedSegments: $ObjectMetadata.Link<StationFacility, true>;
-      traversedSegments: $ObjectMetadata.Link<ServiceSchedule, false>;
+      serviceSchedules: $ObjectMetadata.Link<ServiceSchedule, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,6 +231,12 @@ export interface TrackSegment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsElectrified'
+       */
+      isElectrified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'LengthKm'
        */
       lengthKm: $PropertyDef<'double', 'nullable', 'single'>;
@@ -212,9 +249,21 @@ export interface TrackSegment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OriginStation'
        */
       originStation: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

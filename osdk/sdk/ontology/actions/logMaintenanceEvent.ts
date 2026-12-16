@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace logMaintenanceEvent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     costYen: {
       displayName: 'CostYen';
       multiplicity: false;
@@ -23,6 +29,18 @@ export namespace logMaintenanceEvent {
       nullable: false;
       type: 'timestamp';
     };
+    description: {
+      displayName: 'Description';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    durationMinutes: {
+      displayName: 'DurationMinutes';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
     egressPermitted: {
       displayName: 'EgressPermitted';
       multiplicity: false;
@@ -31,6 +49,12 @@ export namespace logMaintenanceEvent {
     };
     entityId: {
       displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    eventCode: {
+      displayName: 'EventCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,16 +71,16 @@ export namespace logMaintenanceEvent {
       nullable: false;
       type: 'string';
     };
-    isResolved: {
-      displayName: 'IsResolved';
+    isCritical: {
+      displayName: 'IsCritical';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    maintenanceType: {
-      displayName: 'MaintenanceType';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     performedAt: {
@@ -64,6 +88,12 @@ export namespace logMaintenanceEvent {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -77,47 +107,49 @@ export namespace logMaintenanceEvent {
       nullable: false;
       type: 'string';
     };
-    workOrderId: {
-      displayName: 'WorkOrderId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Record a maintenance activity performed on a rolling stock vehicle.
+   * Records a maintenance event against a rolling stock unit, capturing duration, cost, and criticality.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly costYen?: ActionParam.PrimitiveType<'double'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly description: ActionParam.PrimitiveType<'string'>;
+
+    readonly durationMinutes?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
+    readonly eventCode: ActionParam.PrimitiveType<'string'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isCritical?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly maintenanceType: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly performedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly workOrderId: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a maintenance activity performed on a rolling stock vehicle.
+     * Records a maintenance event against a rolling stock unit, capturing duration, cost, and criticality.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: logMaintenanceEvent.Params,
@@ -132,29 +164,33 @@ export namespace logMaintenanceEvent {
 }
 
 /**
- * Record a maintenance activity performed on a rolling stock vehicle.
+ * Records a maintenance event against a rolling stock unit, capturing duration, cost, and criticality.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"double">} [costYen]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} description
+ * @param {ActionParam.PrimitiveType<"integer">} [durationMinutes]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"string">} eventCode
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
- * @param {ActionParam.PrimitiveType<"string">} maintenanceType
+ * @param {ActionParam.PrimitiveType<"boolean">} [isCritical]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} performedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} workOrderId
  */
 export interface logMaintenanceEvent extends ActionDefinition<logMaintenanceEvent.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'logMaintenanceEvent';
-    description: 'Record a maintenance activity performed on a rolling stock vehicle.';
+    description: 'Records a maintenance event against a rolling stock unit, capturing duration, cost, and criticality.';
     displayName: 'Log Maintenance Event';
     modifiedEntities: {
       MaintenanceRecord: {

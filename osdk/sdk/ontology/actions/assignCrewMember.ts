@@ -17,20 +17,20 @@ export namespace assignCrewMember {
       nullable: false;
       type: 'timestamp';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    crewId: {
-      displayName: 'CrewId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    crewRole: {
-      displayName: 'CrewRole';
+    crewMemberId: {
+      displayName: 'CrewMemberId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -53,17 +53,41 @@ export namespace assignCrewMember {
       nullable: false;
       type: 'string';
     };
+    expiresAt: {
+      displayName: 'ExpiresAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isConfirmed: {
-      displayName: 'IsConfirmed';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    roleCode: {
+      displayName: 'RoleCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,16 +104,16 @@ export namespace assignCrewMember {
   };
 
   /**
-   * Assign a crew member to a specific service schedule.
+   * Assigns a crew member to a rolling stock unit or service with a defined role and expiration.
    */
   export interface Params {
     readonly assignedAt: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly crewId: ActionParam.PrimitiveType<'string'>;
-
-    readonly crewRole: ActionParam.PrimitiveType<'string'>;
+    readonly crewMemberId: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -97,9 +121,17 @@ export namespace assignCrewMember {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly expiresAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isConfirmed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly roleCode: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace assignCrewMember {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assign a crew member to a specific service schedule.
+     * Assigns a crew member to a rolling stock unit or service with a defined role and expiration.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: assignCrewMember.Params,
@@ -124,28 +156,32 @@ export namespace assignCrewMember {
 }
 
 /**
- * Assign a crew member to a specific service schedule.
+ * Assigns a crew member to a rolling stock unit or service with a defined role and expiration.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"timestamp">} assignedAt
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} crewId
- * @param {ActionParam.PrimitiveType<"string">} crewRole
+ * @param {ActionParam.PrimitiveType<"string">} crewMemberId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [expiresAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isConfirmed]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} roleCode
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface assignCrewMember extends ActionDefinition<assignCrewMember.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'assignCrewMember';
-    description: 'Assign a crew member to a specific service schedule.';
+    description: 'Assigns a crew member to a rolling stock unit or service with a defined role and expiration.';
     displayName: 'Assign Crew Member';
     modifiedEntities: {
       OperatorAssignment: {

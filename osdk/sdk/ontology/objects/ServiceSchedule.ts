@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { RollingStock } from './RollingStock.js';
 import type { TrackSegment } from './TrackSegment.js';
+import type { StationFacility } from './StationFacility.js';
 import type { OperatorAssignment } from './OperatorAssignment.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,31 +19,42 @@ import type {
 
 export namespace ServiceSchedule {
   export type PropertyKeys =
-    | 'arrivalTime'
+    | 'arrivalStation'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'departureTime'
+    | 'departureStation'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'scheduledArrival'
+    | 'scheduledDeparture'
+    | 'serviceNumber'
     | 'status'
-    | 'trainNumber'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assignedSchedule: $SingleLinkAccessor<OperatorAssignment>;
-    readonly assignedSchedules: RollingStock.ObjectSet;
-    readonly traversingSchedules: TrackSegment.ObjectSet;
+    readonly operatorAssignments: $SingleLinkAccessor<OperatorAssignment>;
+    readonly stationFacilities: StationFacility.ObjectSet;
+    readonly trackSegments: TrackSegment.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArrivalTime'
+     *   display name: 'ArrivalStation'
      */
-    readonly arrivalTime: $PropType['timestamp'] | undefined;
+    readonly arrivalStation: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,9 +64,9 @@ export namespace ServiceSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'DepartureTime'
+     *   display name: 'DepartureStation'
      */
-    readonly departureTime: $PropType['timestamp'] | undefined;
+    readonly departureStation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,15 +94,39 @@ export namespace ServiceSchedule {
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TrainNumber'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly trainNumber: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScheduledArrival'
+     */
+    readonly scheduledArrival: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ScheduledDeparture'
+     */
+    readonly scheduledDeparture: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ServiceNumber'
+     */
+    readonly serviceNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Status'
+     */
+    readonly status: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,7 +169,7 @@ export interface ServiceSchedule extends $ObjectTypeDefinition {
     strictProps: ServiceSchedule.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ServiceSchedule';
-    description: 'A scheduled train service run connecting track segments.';
+    description: 'A scheduled Shinkansen service run on a given date and route.';
     displayName: 'Service Schedule';
     icon: {
       type: 'blueprint';
@@ -143,15 +178,15 @@ export interface ServiceSchedule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedSchedule: $ObjectMetadata.Link<OperatorAssignment, false>;
-      assignedSchedules: $ObjectMetadata.Link<RollingStock, true>;
-      traversingSchedules: $ObjectMetadata.Link<TrackSegment, true>;
+      operatorAssignments: $ObjectMetadata.Link<OperatorAssignment, false>;
+      stationFacilities: $ObjectMetadata.Link<StationFacility, true>;
+      trackSegments: $ObjectMetadata.Link<TrackSegment, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,9 +195,15 @@ export interface ServiceSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArrivalTime'
+       *   display name: 'ArrivalStation'
        */
-      arrivalTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      arrivalStation: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,9 +213,9 @@ export interface ServiceSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DepartureTime'
+       *   display name: 'DepartureStation'
        */
-      departureTime: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      departureStation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,15 +243,39 @@ export interface ServiceSchedule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'OntologyVerificationState'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TrainNumber'
+       *   display name: 'RepositoryAnchorId'
        */
-      trainNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScheduledArrival'
+       */
+      scheduledArrival: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ScheduledDeparture'
+       */
+      scheduledDeparture: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ServiceNumber'
+       */
+      serviceNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Status'
+       */
+      status: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

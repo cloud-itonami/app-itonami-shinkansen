@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { RollingStock } from './RollingStock.js';
 import type { ServiceSchedule } from './ServiceSchedule.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,19 +19,24 @@ import type {
 export namespace OperatorAssignment {
   export type PropertyKeys =
     | 'assignedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'crewId'
-    | 'crewRole'
+    | 'crewMemberId'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'expiresAt'
     | 'governanceStatus'
-    | 'isConfirmed'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'roleCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly crewAssignments: ServiceSchedule.ObjectSet;
+    readonly rollingStock: $SingleLinkAccessor<RollingStock>;
+    readonly serviceSchedules: ServiceSchedule.ObjectSet;
   }
 
   export interface Props {
@@ -43,21 +49,21 @@ export namespace OperatorAssignment {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CrewId'
+     *   display name: 'CrewMemberId'
      */
-    readonly crewId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CrewRole'
-     */
-    readonly crewRole: $PropType['string'] | undefined;
+    readonly crewMemberId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +85,39 @@ export namespace OperatorAssignment {
     /**
      *   property status: active
      *
+     *   display name: 'ExpiresAt'
+     */
+    readonly expiresAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsConfirmed'
+     *   display name: 'IsActive'
      */
-    readonly isConfirmed: $PropType['boolean'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RoleCode'
+     */
+    readonly roleCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +160,7 @@ export interface OperatorAssignment extends $ObjectTypeDefinition {
     strictProps: OperatorAssignment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'OperatorAssignment';
-    description: 'An assignment linking a driver or crew member to a specific service schedule.';
+    description: 'An assignment linking a crew member to a specific rolling stock or service.';
     displayName: 'Operator Assignment';
     icon: {
       type: 'blueprint';
@@ -139,13 +169,14 @@ export interface OperatorAssignment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      crewAssignments: $ObjectMetadata.Link<ServiceSchedule, true>;
+      rollingStock: $ObjectMetadata.Link<RollingStock, false>;
+      serviceSchedules: $ObjectMetadata.Link<ServiceSchedule, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,21 +191,21 @@ export interface OperatorAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CrewId'
+       *   display name: 'CrewMemberId'
        */
-      crewId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CrewRole'
-       */
-      crewRole: $PropertyDef<'string', 'nullable', 'single'>;
+      crewMemberId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +227,39 @@ export interface OperatorAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ExpiresAt'
+       */
+      expiresAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsConfirmed'
+       *   display name: 'IsActive'
        */
-      isConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RoleCode'
+       */
+      roleCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
