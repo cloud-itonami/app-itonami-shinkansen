@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,74 +34,119 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-shinkansen under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objRollingStock = defineObject({
   apiName: "RollingStock",
-  displayName: "Rolling Stock Vehicle",
-  pluralDisplayName: "Rolling Stock Vehicles",
-  description: "A Shinkansen train set or individual car assigned to the fleet.",
+  displayName: "Rolling Stock",
+  pluralDisplayName: "Rolling Stocks",
+  description: "A Shinkansen trainset (e.g., N700S series) registered in the national fleet registry.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    vehicleNumber: str(),
+    trainsetNumber: str(),
     seriesCode: str(),
     manufactureDate: ts(),
     totalMileageKm: dbl(),
-    isOperational: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    operationalStatus: str(),
+    lastInspectionDate: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,7 +156,7 @@ export const objTrackSegment = defineObject({
   apiName: "TrackSegment",
   displayName: "Track Segment",
   pluralDisplayName: "Track Segments",
-  description: "A named segment of the Shinkansen rail network between two stations.",
+  description: "A named segment of Shinkansen track between two stations or junctions.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -119,33 +167,14 @@ export const objTrackSegment = defineObject({
     destinationStation: str(),
     lengthKm: dbl(),
     maxSpeedKmh: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objServiceSchedule = defineObject({
-  apiName: "ServiceSchedule",
-  displayName: "Service Schedule",
-  pluralDisplayName: "Service Schedules",
-  description: "A scheduled train service run connecting track segments.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    trainNumber: str(),
-    departureTime: ts(),
-    arrivalTime: ts(),
-    status: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isElectrified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -155,44 +184,25 @@ export const objMaintenanceRecord = defineObject({
   apiName: "MaintenanceRecord",
   displayName: "Maintenance Record",
   pluralDisplayName: "Maintenance Records",
-  description: "A logged maintenance event performed on a rolling stock vehicle.",
+  description: "A logged maintenance event performed on a rolling stock unit.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    workOrderId: str(),
-    maintenanceType: str(),
+    eventCode: str(),
+    description: str(),
     performedAt: ts(),
+    durationMinutes: int(),
+    isCritical: bool(),
     costYen: dbl(),
-    isResolved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objStationFacility = defineObject({
-  apiName: "StationFacility",
-  displayName: "Station Facility",
-  pluralDisplayName: "Station Facilitys",
-  description: "A physical station on the Shinkansen network with operational attributes.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    stationNameRomaji: str(),
-    platformCount: int(),
-    isTerminus: bool(),
-    openedDate: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -202,98 +212,88 @@ export const objOperatorAssignment = defineObject({
   apiName: "OperatorAssignment",
   displayName: "Operator Assignment",
   pluralDisplayName: "Operator Assignments",
-  description: "An assignment linking a driver or crew member to a specific service schedule.",
+  description: "An assignment linking a crew member to a specific rolling stock or service.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    crewId: str(),
-    crewRole: str(),
+    crewMemberId: str(),
+    roleCode: str(),
     assignedAt: ts(),
-    isConfirmed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    expiresAt: ts(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkAssignedRollingStock = defineLink({
-  apiName: "assignedRollingStock",
-  one: {
-    object: objServiceSchedule,
-    metadata: {
-      apiName: "assignedSchedules",
-      displayName: "assignedSchedules",
-      pluralDisplayName: "assignedSchedules",
-      visibility: "NORMAL",
-    },
+export const objServiceSchedule = defineObject({
+  apiName: "ServiceSchedule",
+  displayName: "Service Schedule",
+  pluralDisplayName: "Service Schedules",
+  description: "A scheduled Shinkansen service run on a given date and route.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    serviceNumber: str(),
+    departureStation: str(),
+    arrivalStation: str(),
+    scheduledDeparture: ts(),
+    scheduledArrival: ts(),
+    status: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
   },
-  toMany: {
+});
+
+export const objStationFacility = defineObject({
+  apiName: "StationFacility",
+  displayName: "Station Facility",
+  pluralDisplayName: "Station Facilitys",
+  description: "A physical station or facility along the Shinkansen network.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    stationName: str(),
+    stationCode: str(),
+    platformCount: int(),
+    isTerminus: bool(),
+    elevationMeters: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkHasMaintenanceRecord = defineLink({
+  apiName: "hasMaintenanceRecord",
+  one: {
     object: objRollingStock,
-    metadata: {
-      apiName: "assignedRollingStocks",
-      displayName: "assignedRollingStocks",
-      pluralDisplayName: "assignedRollingStocks",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkTraversesSegment = defineLink({
-  apiName: "traversesSegment",
-  one: {
-    object: objServiceSchedule,
-    metadata: {
-      apiName: "traversingSchedules",
-      displayName: "traversingSchedules",
-      pluralDisplayName: "traversingSchedules",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objTrackSegment,
-    metadata: {
-      apiName: "traversedSegments",
-      displayName: "traversedSegments",
-      pluralDisplayName: "traversedSegments",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkServicedByStation = defineLink({
-  apiName: "servicedByStation",
-  one: {
-    object: objTrackSegment,
-    metadata: {
-      apiName: "servedSegments",
-      displayName: "servedSegments",
-      pluralDisplayName: "servedSegments",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objStationFacility,
-    metadata: {
-      apiName: "servicingStations",
-      displayName: "servicingStations",
-      pluralDisplayName: "servicingStations",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkMaintenanceForVehicle = defineLink({
-  apiName: "maintenanceForVehicle",
-  one: {
-    object: objMaintenanceRecord,
     metadata: {
       apiName: "maintenanceRecords",
       displayName: "maintenanceRecords",
@@ -302,70 +302,166 @@ export const linkMaintenanceForVehicle = defineLink({
     },
   },
   toMany: {
-    object: objRollingStock,
+    object: objMaintenanceRecord,
     metadata: {
-      apiName: "maintainedVehicle",
-      displayName: "maintainedVehicle",
-      pluralDisplayName: "maintainedVehicle",
+      apiName: "rollingStock",
+      displayName: "rollingStock",
+      pluralDisplayName: "rollingStock",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCrewAssignedTo = defineLink({
-  apiName: "crewAssignedTo",
+export const linkHasOperatorAssignment = defineLink({
+  apiName: "hasOperatorAssignment",
+  one: {
+    object: objRollingStock,
+    metadata: {
+      apiName: "operatorAssignments",
+      displayName: "operatorAssignments",
+      pluralDisplayName: "operatorAssignments",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objOperatorAssignment,
+    metadata: {
+      apiName: "rollingStock",
+      displayName: "rollingStock",
+      pluralDisplayName: "rollingStock",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkTraversesTrackSegment = defineLink({
+  apiName: "traversesTrackSegment",
+  one: {
+    object: objServiceSchedule,
+    metadata: {
+      apiName: "trackSegments",
+      displayName: "trackSegments",
+      pluralDisplayName: "trackSegments",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTrackSegment,
+    metadata: {
+      apiName: "serviceSchedules",
+      displayName: "serviceSchedules",
+      pluralDisplayName: "serviceSchedules",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkDepartsFromStation = defineLink({
+  apiName: "departsFromStation",
+  one: {
+    object: objServiceSchedule,
+    metadata: {
+      apiName: "stationFacilities",
+      displayName: "stationFacilities",
+      pluralDisplayName: "stationFacilities",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objStationFacility,
+    metadata: {
+      apiName: "serviceSchedules",
+      displayName: "serviceSchedules",
+      pluralDisplayName: "serviceSchedules",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkAssignedToService = defineLink({
+  apiName: "assignedToService",
   one: {
     object: objOperatorAssignment,
     metadata: {
-      apiName: "crewAssignments",
-      displayName: "crewAssignments",
-      pluralDisplayName: "crewAssignments",
+      apiName: "serviceSchedules",
+      displayName: "serviceSchedules",
+      pluralDisplayName: "serviceSchedules",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objServiceSchedule,
     metadata: {
-      apiName: "assignedSchedule",
-      displayName: "assignedSchedule",
-      pluralDisplayName: "assignedSchedule",
+      apiName: "operatorAssignments",
+      displayName: "operatorAssignments",
+      pluralDisplayName: "operatorAssignments",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "shinkansenRollingStockOpsToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "shinkansenRollingStockOpsGovernedRecords",
+      displayName: "shinkansenRollingStockOpsGovernedRecords",
+      pluralDisplayName: "shinkansenRollingStockOpsGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRollingStock,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "shinkansenRollingStockOpsToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "shinkansenRollingStockOpsDomainItems",
+      displayName: "shinkansenRollingStockOpsDomainItems",
+      pluralDisplayName: "shinkansenRollingStockOpsDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objRollingStock,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterRollingStock = defineCreateObjectAction({
   objectType: objRollingStock,
   apiName: "register-rolling-stock",
   displayName: "Register Rolling Stock",
-  description: "Register a new Shinkansen vehicle into the fleet management system.",
+  description: "Registers a new Shinkansen trainset in the fleet registry with initial operational status.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    vehicleNumber: reqStr(),
+    trainsetNumber: reqStr(),
     seriesCode: reqStr(),
     manufactureDate: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionUpdateServiceStatus = defineCreateObjectAction({
-  objectType: objServiceSchedule,
-  apiName: "update-service-status",
-  displayName: "Update Service Status",
-  description: "Change the operational status of a scheduled train service.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    trainNumber: reqStr(),
-    departureTime: reqTs(),
-    arrivalTime: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -378,12 +474,12 @@ export const actionLogMaintenanceEvent = defineCreateObjectAction({
   objectType: objMaintenanceRecord,
   apiName: "log-maintenance-event",
   displayName: "Log Maintenance Event",
-  description: "Record a maintenance activity performed on a rolling stock vehicle.",
+  description: "Records a maintenance event against a rolling stock unit, capturing duration, cost, and criticality.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    workOrderId: reqStr(),
-    maintenanceType: reqStr(),
+    eventCode: reqStr(),
+    description: reqStr(),
     performedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -397,13 +493,32 @@ export const actionAssignCrewMember = defineCreateObjectAction({
   objectType: objOperatorAssignment,
   apiName: "assign-crew-member",
   displayName: "Assign Crew Member",
-  description: "Assign a crew member to a specific service schedule.",
+  description: "Assigns a crew member to a rolling stock unit or service with a defined role and expiration.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    crewId: reqStr(),
-    crewRole: reqStr(),
+    crewMemberId: reqStr(),
+    roleCode: reqStr(),
     assignedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionUpdateServiceStatus = defineCreateObjectAction({
+  objectType: objServiceSchedule,
+  apiName: "update-service-status",
+  displayName: "Update Service Status",
+  description: "Updates the operational status of a scheduled service (onTime, delayed, cancelled).",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    serviceNumber: reqStr(),
+    departureStation: reqStr(),
+    arrivalStation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -416,7 +531,7 @@ export const actionDeactivateTrackSegment = defineCreateObjectAction({
   objectType: objTrackSegment,
   apiName: "deactivate-track-segment",
   displayName: "Deactivate Track Segment",
-  description: "Mark a track segment as unavailable for service due to construction or incident.",
+  description: "Sets a track segment to inactive status, typically for planned maintenance or emergency closure.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),

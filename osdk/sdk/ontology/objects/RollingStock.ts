@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ServiceSchedule } from './ServiceSchedule.js';
 import type { MaintenanceRecord } from './MaintenanceRecord.js';
+import type { OperatorAssignment } from './OperatorAssignment.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +20,37 @@ import type {
 
 export namespace RollingStock {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
+    | 'lastInspectionDate'
     | 'manufactureDate'
+    | 'ontologyVerificationState'
+    | 'operationalStatus'
+    | 'repositoryAnchorId'
     | 'seriesCode'
     | 'totalMileageKm'
+    | 'trainsetNumber'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'vehicleNumber';
+    | 'validationDigest';
 
   export interface Links {
-    readonly assignedRollingStocks: $SingleLinkAccessor<ServiceSchedule>;
-    readonly maintainedVehicle: $SingleLinkAccessor<MaintenanceRecord>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly maintenanceRecords: MaintenanceRecord.ObjectSet;
+    readonly operatorAssignments: OperatorAssignment.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,15 +84,33 @@ export namespace RollingStock {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'LastInspectionDate'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly lastInspectionDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ManufactureDate'
      */
     readonly manufactureDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OperationalStatus'
+     */
+    readonly operationalStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,6 +126,12 @@ export namespace RollingStock {
     /**
      *   property status: active
      *
+     *   display name: 'TrainsetNumber'
+     */
+    readonly trainsetNumber: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -103,12 +141,6 @@ export namespace RollingStock {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'VehicleNumber'
-     */
-    readonly vehicleNumber: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,8 +171,8 @@ export interface RollingStock extends $ObjectTypeDefinition {
     strictProps: RollingStock.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RollingStock';
-    description: 'A Shinkansen train set or individual car assigned to the fleet.';
-    displayName: 'Rolling Stock Vehicle';
+    description: 'A Shinkansen trainset (e.g., N700S series) registered in the national fleet registry.';
+    displayName: 'Rolling Stock';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +180,27 @@ export interface RollingStock extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assignedRollingStocks: $ObjectMetadata.Link<ServiceSchedule, false>;
-      maintainedVehicle: $ObjectMetadata.Link<MaintenanceRecord, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      maintenanceRecords: $ObjectMetadata.Link<MaintenanceRecord, true>;
+      operatorAssignments: $ObjectMetadata.Link<OperatorAssignment, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,15 +234,33 @@ export interface RollingStock extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'LastInspectionDate'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastInspectionDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ManufactureDate'
        */
       manufactureDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OperationalStatus'
+       */
+      operationalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,6 +276,12 @@ export interface RollingStock extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'TrainsetNumber'
+       */
+      trainsetNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -227,12 +291,6 @@ export interface RollingStock extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'VehicleNumber'
-       */
-      vehicleNumber: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.RollingStock';
     status: 'ACTIVE';

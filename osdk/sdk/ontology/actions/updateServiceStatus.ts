@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateServiceStatus {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    arrivalTime: {
-      displayName: 'ArrivalTime';
+    arrivalStation: {
+      displayName: 'ArrivalStation';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -23,11 +29,11 @@ export namespace updateServiceStatus {
       nullable: false;
       type: 'timestamp';
     };
-    departureTime: {
-      displayName: 'DepartureTime';
+    departureStation: {
+      displayName: 'DepartureStation';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,16 +59,40 @@ export namespace updateServiceStatus {
       nullable: false;
       type: 'string';
     };
-    status: {
-      displayName: 'Status';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    trainNumber: {
-      displayName: 'TrainNumber';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    scheduledArrival: {
+      displayName: 'ScheduledArrival';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    scheduledDeparture: {
+      displayName: 'ScheduledDeparture';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    serviceNumber: {
+      displayName: 'ServiceNumber';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    status: {
+      displayName: 'Status';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,14 +110,16 @@ export namespace updateServiceStatus {
   };
 
   /**
-   * Change the operational status of a scheduled train service.
+   * Updates the operational status of a scheduled service (onTime, delayed, cancelled).
    */
   export interface Params {
-    readonly arrivalTime: ActionParam.PrimitiveType<'timestamp'>;
+    readonly arrivalStation: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly departureTime: ActionParam.PrimitiveType<'timestamp'>;
+    readonly departureStation: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -97,9 +129,17 @@ export namespace updateServiceStatus {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly status?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly trainNumber: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly scheduledArrival?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly scheduledDeparture?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly serviceNumber: ActionParam.PrimitiveType<'string'>;
+
+    readonly status?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +149,7 @@ export namespace updateServiceStatus {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Change the operational status of a scheduled train service.
+     * Updates the operational status of a scheduled service (onTime, delayed, cancelled).
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateServiceStatus.Params,
@@ -124,28 +164,33 @@ export namespace updateServiceStatus {
 }
 
 /**
- * Change the operational status of a scheduled train service.
+ * Updates the operational status of a scheduled service (onTime, delayed, cancelled).
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} arrivalTime
+ * @param {ActionParam.PrimitiveType<"string">} arrivalStation
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} departureTime
+ * @param {ActionParam.PrimitiveType<"string">} departureStation
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [scheduledArrival]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [scheduledDeparture]
+ * @param {ActionParam.PrimitiveType<"string">} serviceNumber
  * @param {ActionParam.PrimitiveType<"string">} [status]
- * @param {ActionParam.PrimitiveType<"string">} trainNumber
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface updateServiceStatus extends ActionDefinition<updateServiceStatus.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateServiceStatus';
-    description: 'Change the operational status of a scheduled train service.';
+    description: 'Updates the operational status of a scheduled service (onTime, delayed, cancelled).';
     displayName: 'Update Service Status';
     modifiedEntities: {
       ServiceSchedule: {

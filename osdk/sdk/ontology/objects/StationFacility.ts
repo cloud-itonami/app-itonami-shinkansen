@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TrackSegment } from './TrackSegment.js';
+import type { ServiceSchedule } from './ServiceSchedule.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,33 @@ import type {
 
 export namespace StationFacility {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'elevationMeters'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isTerminus'
-    | 'openedDate'
+    | 'ontologyVerificationState'
     | 'platformCount'
-    | 'stationNameRomaji'
+    | 'repositoryAnchorId'
+    | 'stationCode'
+    | 'stationName'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly servicingStations: $SingleLinkAccessor<TrackSegment>;
+    readonly serviceSchedules: $SingleLinkAccessor<ServiceSchedule>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,6 +56,12 @@ export namespace StationFacility {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ElevationMeters'
+     */
+    readonly elevationMeters: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -73,9 +89,9 @@ export namespace StationFacility {
     /**
      *   property status: active
      *
-     *   display name: 'OpenedDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly openedDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +101,21 @@ export namespace StationFacility {
     /**
      *   property status: active
      *
-     *   display name: 'StationNameRomaji'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly stationNameRomaji: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StationCode'
+     */
+    readonly stationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StationName'
+     */
+    readonly stationName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +158,7 @@ export interface StationFacility extends $ObjectTypeDefinition {
     strictProps: StationFacility.StrictProps;
     requiredProps: 'entityId';
     apiName: 'StationFacility';
-    description: 'A physical station on the Shinkansen network with operational attributes.';
+    description: 'A physical station or facility along the Shinkansen network.';
     displayName: 'Station Facility';
     icon: {
       type: 'blueprint';
@@ -139,18 +167,24 @@ export interface StationFacility extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      servicingStations: $ObjectMetadata.Link<TrackSegment, false>;
+      serviceSchedules: $ObjectMetadata.Link<ServiceSchedule, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,6 +197,12 @@ export interface StationFacility extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ElevationMeters'
+       */
+      elevationMeters: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,9 +230,9 @@ export interface StationFacility extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OpenedDate'
+       *   display name: 'OntologyVerificationState'
        */
-      openedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +242,21 @@ export interface StationFacility extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'StationNameRomaji'
+       *   display name: 'RepositoryAnchorId'
        */
-      stationNameRomaji: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StationCode'
+       */
+      stationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StationName'
+       */
+      stationName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

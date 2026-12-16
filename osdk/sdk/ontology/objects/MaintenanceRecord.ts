@@ -17,24 +17,34 @@ import type {
 
 export namespace MaintenanceRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'costYen'
     | 'createdAt'
+    | 'description'
+    | 'durationMinutes'
     | 'egressPermitted'
     | 'entityId'
+    | 'eventCode'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isResolved'
-    | 'maintenanceType'
+    | 'isCritical'
+    | 'ontologyVerificationState'
     | 'performedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'workOrderId';
+    | 'validationDigest';
 
   export interface Links {
-    readonly maintenanceRecords: RollingStock.ObjectSet;
+    readonly rollingStock: $SingleLinkAccessor<RollingStock>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -50,6 +60,18 @@ export namespace MaintenanceRecord {
     /**
      *   property status: active
      *
+     *   display name: 'Description'
+     */
+    readonly description: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DurationMinutes'
+     */
+    readonly durationMinutes: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
@@ -59,6 +81,12 @@ export namespace MaintenanceRecord {
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'EventCode'
+     */
+    readonly eventCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,21 +102,27 @@ export namespace MaintenanceRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsResolved'
+     *   display name: 'IsCritical'
      */
-    readonly isResolved: $PropType['boolean'] | undefined;
+    readonly isCritical: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaintenanceType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly maintenanceType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'PerformedAt'
      */
     readonly performedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,12 +135,6 @@ export namespace MaintenanceRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WorkOrderId'
-     */
-    readonly workOrderId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +165,7 @@ export interface MaintenanceRecord extends $ObjectTypeDefinition {
     strictProps: MaintenanceRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'MaintenanceRecord';
-    description: 'A logged maintenance event performed on a rolling stock vehicle.';
+    description: 'A logged maintenance event performed on a rolling stock unit.';
     displayName: 'Maintenance Record';
     icon: {
       type: 'blueprint';
@@ -146,18 +174,24 @@ export interface MaintenanceRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      maintenanceRecords: $ObjectMetadata.Link<RollingStock, true>;
+      rollingStock: $ObjectMetadata.Link<RollingStock, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -173,6 +207,18 @@ export interface MaintenanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'Description'
+       */
+      description: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DurationMinutes'
+       */
+      durationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
@@ -182,6 +228,12 @@ export interface MaintenanceRecord extends $ObjectTypeDefinition {
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EventCode'
+       */
+      eventCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,21 +249,27 @@ export interface MaintenanceRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsResolved'
+       *   display name: 'IsCritical'
        */
-      isResolved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isCritical: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaintenanceType'
+       *   display name: 'OntologyVerificationState'
        */
-      maintenanceType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'PerformedAt'
        */
       performedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,12 +282,6 @@ export interface MaintenanceRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WorkOrderId'
-       */
-      workOrderId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.MaintenanceRecord';
     status: 'ACTIVE';

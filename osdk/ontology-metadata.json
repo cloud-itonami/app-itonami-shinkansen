@@ -2,7 +2,7 @@
   "actionTypes": {
     "assign-crew-member": {
       "apiName": "assign-crew-member",
-      "description": "Assign a crew member to a specific service schedule.",
+      "description": "Assigns a crew member to a rolling stock unit or service with a defined role and expiration.",
       "displayName": "Assign Crew Member",
       "operations": [
         {
@@ -20,6 +20,15 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -29,21 +38,12 @@
           "required": true,
           "typeClasses": []
         },
-        "crewId": {
+        "crewMemberId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CrewId",
-          "required": true,
-          "typeClasses": []
-        },
-        "crewRole": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "CrewRole",
+          "displayName": "CrewMemberId",
           "required": true,
           "typeClasses": []
         },
@@ -92,6 +92,15 @@
             }
           }
         },
+        "expiresAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ExpiresAt",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -127,13 +136,40 @@
             }
           }
         },
-        "isConfirmed": {
+        "isActive": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsConfirmed",
+          "displayName": "IsActive",
           "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "roleCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RoleCode",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -160,7 +196,7 @@
     },
     "deactivate-track-segment": {
       "apiName": "deactivate-track-segment",
-      "description": "Mark a track segment as unavailable for service due to construction or incident.",
+      "description": "Sets a track segment to inactive status, typically for planned maintenance or emergency closure.",
       "displayName": "Deactivate Track Segment",
       "operations": [
         {
@@ -169,6 +205,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -267,6 +312,15 @@
             }
           }
         },
+        "isElectrified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsElectrified",
+          "required": false,
+          "typeClasses": []
+        },
         "lengthKm": {
           "dataType": {
             "type": "double"
@@ -285,6 +339,15 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "originStation": {
           "dataType": {
             "type": "string"
@@ -292,6 +355,15 @@
           "description": "",
           "displayName": "OriginStation",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "segmentCode": {
@@ -327,7 +399,7 @@
     },
     "log-maintenance-event": {
       "apiName": "log-maintenance-event",
-      "description": "Record a maintenance activity performed on a rolling stock vehicle.",
+      "description": "Records a maintenance event against a rolling stock unit, capturing duration, cost, and criticality.",
       "displayName": "Log Maintenance Event",
       "operations": [
         {
@@ -336,6 +408,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "costYen": {
           "dataType": {
             "type": "double"
@@ -354,6 +435,24 @@
           "required": true,
           "typeClasses": []
         },
+        "description": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Description",
+          "required": true,
+          "typeClasses": []
+        },
+        "durationMinutes": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DurationMinutes",
+          "required": false,
+          "typeClasses": []
+        },
         "egressPermitted": {
           "dataType": {
             "type": "boolean"
@@ -369,6 +468,15 @@
           },
           "description": "",
           "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "eventCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EventCode",
           "required": true,
           "typeClasses": []
         },
@@ -434,22 +542,22 @@
             }
           }
         },
-        "isResolved": {
+        "isCritical": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsResolved",
+          "displayName": "IsCritical",
           "required": false,
           "typeClasses": []
         },
-        "maintenanceType": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "MaintenanceType",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "performedAt": {
@@ -459,6 +567,15 @@
           "description": "",
           "displayName": "PerformedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -478,15 +595,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "workOrderId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "WorkOrderId",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.log-maintenance-event",
@@ -494,7 +602,7 @@
     },
     "register-rolling-stock": {
       "apiName": "register-rolling-stock",
-      "description": "Register a new Shinkansen vehicle into the fleet management system.",
+      "description": "Registers a new Shinkansen trainset in the fleet registry with initial operational status.",
       "displayName": "Register Rolling Stock",
       "operations": [
         {
@@ -503,6 +611,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -592,12 +709,12 @@
             }
           }
         },
-        "isOperational": {
+        "lastInspectionDate": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "IsOperational",
+          "displayName": "LastInspectionDate",
           "required": false,
           "typeClasses": []
         },
@@ -608,6 +725,33 @@
           "description": "",
           "displayName": "ManufactureDate",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "operationalStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OperationalStatus",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "seriesCode": {
@@ -628,6 +772,15 @@
           "required": false,
           "typeClasses": []
         },
+        "trainsetNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TrainsetNumber",
+          "required": true,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -645,15 +798,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "vehicleNumber": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "VehicleNumber",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.register-rolling-stock",
@@ -661,7 +805,7 @@
     },
     "update-service-status": {
       "apiName": "update-service-status",
-      "description": "Change the operational status of a scheduled train service.",
+      "description": "Updates the operational status of a scheduled service (onTime, delayed, cancelled).",
       "displayName": "Update Service Status",
       "operations": [
         {
@@ -670,13 +814,22 @@
         }
       ],
       "parameters": {
-        "arrivalTime": {
+        "arrivalStation": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ArrivalTime",
+          "displayName": "ArrivalStation",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -688,12 +841,12 @@
           "required": true,
           "typeClasses": []
         },
-        "departureTime": {
+        "departureStation": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "DepartureTime",
+          "displayName": "DepartureStation",
           "required": true,
           "typeClasses": []
         },
@@ -777,6 +930,51 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "scheduledArrival": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ScheduledArrival",
+          "required": false,
+          "typeClasses": []
+        },
+        "scheduledDeparture": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ScheduledDeparture",
+          "required": false,
+          "typeClasses": []
+        },
+        "serviceNumber": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ServiceNumber",
+          "required": true,
+          "typeClasses": []
+        },
         "status": {
           "dataType": {
             "type": "string"
@@ -784,15 +982,6 @@
           "description": "",
           "displayName": "Status",
           "required": false,
-          "typeClasses": []
-        },
-        "trainNumber": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TrainNumber",
-          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -820,117 +1009,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-shinkansen under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "MaintenanceRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -939,10 +1120,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "maintenanceRecords",
-          "cardinality": "MANY",
-          "displayName": "maintenanceRecords",
-          "linkTypeRid": "ri.MaintenanceRecord.maintenance-for-vehicle.RollingStock",
+          "apiName": "rollingStock",
+          "cardinality": "ONE",
+          "displayName": "rollingStock",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RollingStock.has-maintenance-record.MaintenanceRecord",
           "objectTypeApiName": "RollingStock",
           "status": "ACTIVE"
         }
@@ -951,7 +1133,7 @@
         "aliases": [],
         "apiName": "MaintenanceRecord",
         "datasources": [],
-        "description": "A logged maintenance event performed on a rolling stock vehicle.",
+        "description": "A logged maintenance event performed on a rolling stock unit.",
         "displayName": "Maintenance Record",
         "icon": {
           "color": "#2D72D2",
@@ -961,6 +1143,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MaintenanceRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "costYen": {
             "dataType": {
               "type": "double"
@@ -979,6 +1173,30 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.MaintenanceRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "description": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Description",
+            "rid": "ri.MaintenanceRecord.description",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "durationMinutes": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DurationMinutes",
+            "rid": "ri.MaintenanceRecord.durationMinutes",
             "status": {
               "type": "active"
             },
@@ -1009,6 +1227,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "eventCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EventCode",
+            "rid": "ri.MaintenanceRecord.eventCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1033,24 +1263,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isResolved": {
+          "isCritical": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsResolved",
-            "rid": "ri.MaintenanceRecord.isResolved",
+            "displayName": "IsCritical",
+            "rid": "ri.MaintenanceRecord.isCritical",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "maintenanceType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "MaintenanceType",
-            "rid": "ri.MaintenanceRecord.maintenanceType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MaintenanceRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1063,6 +1293,18 @@
             },
             "displayName": "PerformedAt",
             "rid": "ri.MaintenanceRecord.performedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MaintenanceRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1092,18 +1334,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "workOrderId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "WorkOrderId",
-            "rid": "ri.MaintenanceRecord.workOrderId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.MaintenanceRecord",
@@ -1115,7 +1345,7 @@
     "OperatorAssignment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1124,10 +1354,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "crewAssignments",
+          "apiName": "rollingStock",
+          "cardinality": "ONE",
+          "displayName": "rollingStock",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RollingStock.has-operator-assignment.OperatorAssignment",
+          "objectTypeApiName": "RollingStock",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "serviceSchedules",
           "cardinality": "MANY",
-          "displayName": "crewAssignments",
-          "linkTypeRid": "ri.OperatorAssignment.crew-assigned-to.ServiceSchedule",
+          "displayName": "serviceSchedules",
+          "linkTypeRid": "ri.OperatorAssignment.assigned-to-service.ServiceSchedule",
           "objectTypeApiName": "ServiceSchedule",
           "status": "ACTIVE"
         }
@@ -1136,7 +1375,7 @@
         "aliases": [],
         "apiName": "OperatorAssignment",
         "datasources": [],
-        "description": "An assignment linking a driver or crew member to a specific service schedule.",
+        "description": "An assignment linking a crew member to a specific rolling stock or service.",
         "displayName": "Operator Assignment",
         "icon": {
           "color": "#2D72D2",
@@ -1158,6 +1397,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.OperatorAssignment.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1170,24 +1421,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "crewId": {
+          "crewMemberId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CrewId",
-            "rid": "ri.OperatorAssignment.crewId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "crewRole": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "CrewRole",
-            "rid": "ri.OperatorAssignment.crewRole",
+            "displayName": "CrewMemberId",
+            "rid": "ri.OperatorAssignment.crewMemberId",
             "status": {
               "type": "active"
             },
@@ -1230,6 +1469,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "expiresAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ExpiresAt",
+            "rid": "ri.OperatorAssignment.expiresAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1242,12 +1493,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isConfirmed": {
+          "isActive": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsConfirmed",
-            "rid": "ri.OperatorAssignment.isConfirmed",
+            "displayName": "IsActive",
+            "rid": "ri.OperatorAssignment.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.OperatorAssignment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.OperatorAssignment.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "roleCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RoleCode",
+            "rid": "ri.OperatorAssignment.roleCode",
             "status": {
               "type": "active"
             },
@@ -1288,7 +1575,7 @@
     "RollingStock": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1297,21 +1584,37 @@
       },
       "linkTypes": [
         {
-          "apiName": "assignedRollingStocks",
-          "cardinality": "ONE",
-          "displayName": "assignedRollingStocks",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ServiceSchedule.assigned-rolling-stock.RollingStock",
-          "objectTypeApiName": "ServiceSchedule",
+          "apiName": "maintenanceRecords",
+          "cardinality": "MANY",
+          "displayName": "maintenanceRecords",
+          "linkTypeRid": "ri.RollingStock.has-maintenance-record.MaintenanceRecord",
+          "objectTypeApiName": "MaintenanceRecord",
           "status": "ACTIVE"
         },
         {
-          "apiName": "maintainedVehicle",
+          "apiName": "operatorAssignments",
+          "cardinality": "MANY",
+          "displayName": "operatorAssignments",
+          "linkTypeRid": "ri.RollingStock.has-operator-assignment.OperatorAssignment",
+          "objectTypeApiName": "OperatorAssignment",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "maintainedVehicle",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MaintenanceRecord.maintenance-for-vehicle.RollingStock",
-          "objectTypeApiName": "MaintenanceRecord",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.shinkansen-rolling-stock-ops-to-repository-anchor.RollingStock",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.shinkansen-rolling-stock-ops-to-canonical-parent.RollingStock",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1319,8 +1622,8 @@
         "aliases": [],
         "apiName": "RollingStock",
         "datasources": [],
-        "description": "A Shinkansen train set or individual car assigned to the fleet.",
-        "displayName": "Rolling Stock Vehicle",
+        "description": "A Shinkansen trainset (e.g., N700S series) registered in the national fleet registry.",
+        "displayName": "Rolling Stock",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1329,6 +1632,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RollingStock.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1389,12 +1704,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isOperational": {
+          "lastInspectionDate": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsOperational",
-            "rid": "ri.RollingStock.isOperational",
+            "displayName": "LastInspectionDate",
+            "rid": "ri.RollingStock.lastInspectionDate",
             "status": {
               "type": "active"
             },
@@ -1407,6 +1722,42 @@
             },
             "displayName": "ManufactureDate",
             "rid": "ri.RollingStock.manufactureDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RollingStock.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "operationalStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OperationalStatus",
+            "rid": "ri.RollingStock.operationalStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RollingStock.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1437,6 +1788,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "trainsetNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TrainsetNumber",
+            "rid": "ri.RollingStock.trainsetNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1460,18 +1823,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "vehicleNumber": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "VehicleNumber",
-            "rid": "ri.RollingStock.vehicleNumber",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.RollingStock",
@@ -1483,7 +1834,7 @@
     "ServiceSchedule": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1492,27 +1843,27 @@
       },
       "linkTypes": [
         {
-          "apiName": "assignedSchedules",
+          "apiName": "trackSegments",
           "cardinality": "MANY",
-          "displayName": "assignedSchedules",
-          "linkTypeRid": "ri.ServiceSchedule.assigned-rolling-stock.RollingStock",
-          "objectTypeApiName": "RollingStock",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "traversingSchedules",
-          "cardinality": "MANY",
-          "displayName": "traversingSchedules",
-          "linkTypeRid": "ri.ServiceSchedule.traverses-segment.TrackSegment",
+          "displayName": "trackSegments",
+          "linkTypeRid": "ri.ServiceSchedule.traverses-track-segment.TrackSegment",
           "objectTypeApiName": "TrackSegment",
           "status": "ACTIVE"
         },
         {
-          "apiName": "assignedSchedule",
+          "apiName": "stationFacilities",
+          "cardinality": "MANY",
+          "displayName": "stationFacilities",
+          "linkTypeRid": "ri.ServiceSchedule.departs-from-station.StationFacility",
+          "objectTypeApiName": "StationFacility",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "operatorAssignments",
           "cardinality": "ONE",
-          "displayName": "assignedSchedule",
+          "displayName": "operatorAssignments",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.OperatorAssignment.crew-assigned-to.ServiceSchedule",
+          "linkTypeRid": "ri.OperatorAssignment.assigned-to-service.ServiceSchedule",
           "objectTypeApiName": "OperatorAssignment",
           "status": "ACTIVE"
         }
@@ -1521,7 +1872,7 @@
         "aliases": [],
         "apiName": "ServiceSchedule",
         "datasources": [],
-        "description": "A scheduled train service run connecting track segments.",
+        "description": "A scheduled Shinkansen service run on a given date and route.",
         "displayName": "Service Schedule",
         "icon": {
           "color": "#2D72D2",
@@ -1531,12 +1882,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "arrivalTime": {
+          "arrivalStation": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ArrivalTime",
-            "rid": "ri.ServiceSchedule.arrivalTime",
+            "displayName": "ArrivalStation",
+            "rid": "ri.ServiceSchedule.arrivalStation",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ServiceSchedule.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1555,12 +1918,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "departureTime": {
+          "departureStation": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "DepartureTime",
-            "rid": "ri.ServiceSchedule.departureTime",
+            "displayName": "DepartureStation",
+            "rid": "ri.ServiceSchedule.departureStation",
             "status": {
               "type": "active"
             },
@@ -1615,24 +1978,72 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Status",
-            "rid": "ri.ServiceSchedule.status",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ServiceSchedule.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "trainNumber": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TrainNumber",
-            "rid": "ri.ServiceSchedule.trainNumber",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ServiceSchedule.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scheduledArrival": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ScheduledArrival",
+            "rid": "ri.ServiceSchedule.scheduledArrival",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scheduledDeparture": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ScheduledDeparture",
+            "rid": "ri.ServiceSchedule.scheduledDeparture",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "serviceNumber": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ServiceNumber",
+            "rid": "ri.ServiceSchedule.serviceNumber",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.ServiceSchedule.status",
             "status": {
               "type": "active"
             },
@@ -1673,7 +2084,7 @@
     "StationFacility": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1682,12 +2093,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "servicingStations",
+          "apiName": "serviceSchedules",
           "cardinality": "ONE",
-          "displayName": "servicingStations",
+          "displayName": "serviceSchedules",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TrackSegment.serviced-by-station.StationFacility",
-          "objectTypeApiName": "TrackSegment",
+          "linkTypeRid": "ri.ServiceSchedule.departs-from-station.StationFacility",
+          "objectTypeApiName": "ServiceSchedule",
           "status": "ACTIVE"
         }
       ],
@@ -1695,7 +2106,7 @@
         "aliases": [],
         "apiName": "StationFacility",
         "datasources": [],
-        "description": "A physical station on the Shinkansen network with operational attributes.",
+        "description": "A physical station or facility along the Shinkansen network.",
         "displayName": "Station Facility",
         "icon": {
           "color": "#2D72D2",
@@ -1705,6 +2116,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.StationFacility.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1723,6 +2146,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.StationFacility.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "elevationMeters": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ElevationMeters",
+            "rid": "ri.StationFacility.elevationMeters",
             "status": {
               "type": "active"
             },
@@ -1777,12 +2212,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "openedDate": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "OpenedDate",
-            "rid": "ri.StationFacility.openedDate",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.StationFacility.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1801,12 +2236,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "stationNameRomaji": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StationNameRomaji",
-            "rid": "ri.StationFacility.stationNameRomaji",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.StationFacility.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stationCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StationCode",
+            "rid": "ri.StationFacility.stationCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "stationName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StationName",
+            "rid": "ri.StationFacility.stationName",
             "status": {
               "type": "active"
             },
@@ -1847,7 +2306,7 @@
     "TrackSegment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1856,20 +2315,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "traversedSegments",
+          "apiName": "serviceSchedules",
           "cardinality": "ONE",
-          "displayName": "traversedSegments",
+          "displayName": "serviceSchedules",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ServiceSchedule.traverses-segment.TrackSegment",
+          "linkTypeRid": "ri.ServiceSchedule.traverses-track-segment.TrackSegment",
           "objectTypeApiName": "ServiceSchedule",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "servedSegments",
-          "cardinality": "MANY",
-          "displayName": "servedSegments",
-          "linkTypeRid": "ri.TrackSegment.serviced-by-station.StationFacility",
-          "objectTypeApiName": "StationFacility",
           "status": "ACTIVE"
         }
       ],
@@ -1877,7 +2328,7 @@
         "aliases": [],
         "apiName": "TrackSegment",
         "datasources": [],
-        "description": "A named segment of the Shinkansen rail network between two stations.",
+        "description": "A named segment of Shinkansen track between two stations or junctions.",
         "displayName": "Track Segment",
         "icon": {
           "color": "#2D72D2",
@@ -1887,6 +2338,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TrackSegment.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1959,6 +2422,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isElectrified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsElectrified",
+            "rid": "ri.TrackSegment.isElectrified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "lengthKm": {
             "dataType": {
               "type": "double"
@@ -1983,12 +2458,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TrackSegment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "originStation": {
             "dataType": {
               "type": "string"
             },
             "displayName": "OriginStation",
             "rid": "ri.TrackSegment.originStation",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TrackSegment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2037,54 +2536,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "shinkansenRollingStockOpsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "shinkansenRollingStockOpsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.shinkansen-rolling-stock-ops-to-repository-anchor.RollingStock",
+          "objectTypeApiName": "RollingStock",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "shinkansenRollingStockOpsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "shinkansenRollingStockOpsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.shinkansen-rolling-stock-ops-to-canonical-parent.RollingStock",
+          "objectTypeApiName": "RollingStock",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiShinkansen",
-    "description": "Ontology for managing Shinkansen high-speed rail rolling stock, track segments, and operational scheduling within the Itonami platform.",
+    "description": "Ontology for managing Shinkansen rolling stock, track segments, maintenance, crew assignments, and service schedules across the Tokaido corridor.",
     "displayName": "Shinkansen Rolling Stock Operations",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-shinkansen-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

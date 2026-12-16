@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-shinkansen")
   (:iri-base "https://itonami.cloud/ns/shinkansen-rolling-stock-ops#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :shinkansen-rolling-stock-ops/RollingStock
     (:extends [:kotoba/Resource])
-    (:implements [:shinkansen-rolling-stock-ops/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :shinkansen-rolling-stock-ops/entityId)
-    (:required [:shinkansen-rolling-stock-ops/entityId :shinkansen-rolling-stock-ops/vehicleNumber :shinkansen-rolling-stock-ops/seriesCode :shinkansen-rolling-stock-ops/manufactureDate :shinkansen-rolling-stock-ops/totalMileageKm :shinkansen-rolling-stock-ops/isOperational])
-    (:invariant "A RollingStock must have at least one MaintenanceRecord before its isOperational flag can be set to true.")
-    (:meaning "governs the operational state transitions of a Shinkansen vehicle from manufacture through retirement"))
+    (:required [:shinkansen-rolling-stock-ops/entityId :shinkansen-rolling-stock-ops/trainsetNumber :shinkansen-rolling-stock-ops/seriesCode :shinkansen-rolling-stock-ops/manufactureDate :shinkansen-rolling-stock-ops/totalMileageKm :shinkansen-rolling-stock-ops/operationalStatus :shinkansen-rolling-stock-ops/lastInspectionDate])
+    (:invariant "A RollingStock may only be registered if its trainsetNumber conforms to the pattern ^[NE][0-9]{3}[A-Z]?$ and manufactureDate is not in the f")
+    (:meaning "governance"))
 
   (class :shinkansen-rolling-stock-ops/TrackSegment
     (:extends [:kotoba/Resource])
-    (:implements [:shinkansen-rolling-stock-ops/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :shinkansen-rolling-stock-ops/entityId)
-    (:required [:shinkansen-rolling-stock-ops/entityId :shinkansen-rolling-stock-ops/segmentCode :shinkansen-rolling-stock-ops/originStation :shinkansen-rolling-stock-ops/destinationStation :shinkansen-rolling-stock-ops/lengthKm :shinkansen-rolling-stock-ops/maxSpeedKmh])
-    (:invariant "A ServiceSchedule cannot have status 'active' unless it has at least one assignedRollingStock link and at least one traversesSegment link.")
-    (:meaning "ensures that every scheduled service is linked to exactly one rolling stock and traverses at least one track segment"))
-
-  (class :shinkansen-rolling-stock-ops/ServiceSchedule
-    (:extends [:kotoba/Resource])
-    (:implements [:shinkansen-rolling-stock-ops/DomainGovernedArtifact])
-    (:primary-key :shinkansen-rolling-stock-ops/entityId)
-    (:required [:shinkansen-rolling-stock-ops/entityId :shinkansen-rolling-stock-ops/trainNumber :shinkansen-rolling-stock-ops/departureTime :shinkansen-rolling-stock-ops/arrivalTime :shinkansen-rolling-stock-ops/status])
-    (:invariant "Every TrackSegment must connect to at least two StationFacility instances via the servicedByStation link.")
-    (:meaning "models the physical rail network as connected segments anchored to station facilities"))
+    (:required [:shinkansen-rolling-stock-ops/entityId :shinkansen-rolling-stock-ops/segmentCode :shinkansen-rolling-stock-ops/originStation :shinkansen-rolling-stock-ops/destinationStation :shinkansen-rolling-stock-ops/lengthKm :shinkansen-rolling-stock-ops/maxSpeedKmh :shinkansen-rolling-stock-ops/isElectrified])
+    (:invariant "A RollingStock must have a MaintenanceRecord within the last 30 days before it can be assigned to any ServiceSchedule.")
+    (:meaning "invariant"))
 
   (class :shinkansen-rolling-stock-ops/MaintenanceRecord
     (:extends [:kotoba/Resource])
-    (:implements [:shinkansen-rolling-stock-ops/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :shinkansen-rolling-stock-ops/entityId)
-    (:required [:shinkansen-rolling-stock-ops/entityId :shinkansen-rolling-stock-ops/workOrderId :shinkansen-rolling-stock-ops/maintenanceType :shinkansen-rolling-stock-ops/performedAt :shinkansen-rolling-stock-ops/costYen :shinkansen-rolling-stock-ops/isResolved])
-    (:invariant "A ServiceSchedule cannot transition to status 'active' unless all linked OperatorAssignment records have isConfirmed set to true.")
-    (:meaning "enforces that crew assignments are confirmed before a service schedule can be marked active"))
-
-  (class :shinkansen-rolling-stock-ops/StationFacility
-    (:extends [:kotoba/Resource])
-    (:implements [:shinkansen-rolling-stock-ops/DomainGovernedArtifact])
-    (:primary-key :shinkansen-rolling-stock-ops/entityId)
-    (:required [:shinkansen-rolling-stock-ops/entityId :shinkansen-rolling-stock-ops/stationNameRomaji :shinkansen-rolling-stock-ops/platformCount :shinkansen-rolling-stock-ops/isTerminus :shinkansen-rolling-stock-ops/openedDate])
-    (:invariant "A RollingStock with totalMileageKm exceeding 1,000,000 must have at least one unresolved MaintenanceRecord of type 'overhaul' within the las")
-    (:meaning "tracks and validates that rolling stock meets regulatory maintenance intervals"))
+    (:required [:shinkansen-rolling-stock-ops/entityId :shinkansen-rolling-stock-ops/eventCode :shinkansen-rolling-stock-ops/description :shinkansen-rolling-stock-ops/performedAt :shinkansen-rolling-stock-ops/durationMinutes :shinkansen-rolling-stock-ops/isCritical :shinkansen-rolling-stock-ops/costYen])
+    (:invariant "An OperatorAssignment with roleCode 'driver' requires the assigned crewMemberId to hold a valid driver license for the target rolling stock'")
+    (:meaning "precondition"))
 
   (class :shinkansen-rolling-stock-ops/OperatorAssignment
     (:extends [:kotoba/Resource])
-    (:implements [:shinkansen-rolling-stock-ops/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :shinkansen-rolling-stock-ops/entityId)
-    (:required [:shinkansen-rolling-stock-ops/entityId :shinkansen-rolling-stock-ops/crewId :shinkansen-rolling-stock-ops/crewRole :shinkansen-rolling-stock-ops/assignedAt :shinkansen-rolling-stock-ops/isConfirmed])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An assignment linking a driver or crew member to a specific service schedule."))
+    (:required [:shinkansen-rolling-stock-ops/entityId :shinkansen-rolling-stock-ops/crewMemberId :shinkansen-rolling-stock-ops/roleCode :shinkansen-rolling-stock-ops/assignedAt :shinkansen-rolling-stock-ops/expiresAt :shinkansen-rolling-stock-ops/isActive])
+    (:invariant "A TrackSegment with activeStatus=false must not appear in any ServiceSchedule with status 'onTime' or 'delayed'.")
+    (:meaning "invariant"))
 
-  (relation :shinkansen-rolling-stock-ops/assignedRollingStock
-    (:from :shinkansen-rolling-stock-ops/ServiceSchedule)
-    (:to :shinkansen-rolling-stock-ops/RollingStock)
+  (class :shinkansen-rolling-stock-ops/ServiceSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shinkansen-rolling-stock-ops/entityId)
+    (:required [:shinkansen-rolling-stock-ops/entityId :shinkansen-rolling-stock-ops/serviceNumber :shinkansen-rolling-stock-ops/departureStation :shinkansen-rolling-stock-ops/arrivalStation :shinkansen-rolling-stock-ops/scheduledDeparture :shinkansen-rolling-stock-ops/scheduledArrival :shinkansen-rolling-stock-ops/status])
+    (:invariant "For any ServiceSchedule, scheduledDeparture must be strictly before scheduledArrival, and the difference must not exceed 12 hours.")
+    (:meaning "invariant"))
+
+  (class :shinkansen-rolling-stock-ops/StationFacility
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :shinkansen-rolling-stock-ops/entityId)
+    (:required [:shinkansen-rolling-stock-ops/entityId :shinkansen-rolling-stock-ops/stationName :shinkansen-rolling-stock-ops/stationCode :shinkansen-rolling-stock-ops/platformCount :shinkansen-rolling-stock-ops/isTerminus :shinkansen-rolling-stock-ops/elevationMeters])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A physical station or facility along the Shinkansen network."))
+
+  (relation :shinkansen-rolling-stock-ops/hasMaintenanceRecord
+    (:from :shinkansen-rolling-stock-ops/RollingStock)
+    (:to :shinkansen-rolling-stock-ops/MaintenanceRecord)
     (:foreign-key :shinkansen-rolling-stock-ops/entityId))
 
-  (relation :shinkansen-rolling-stock-ops/traversesSegment
+  (relation :shinkansen-rolling-stock-ops/hasOperatorAssignment
+    (:from :shinkansen-rolling-stock-ops/RollingStock)
+    (:to :shinkansen-rolling-stock-ops/OperatorAssignment)
+    (:foreign-key :shinkansen-rolling-stock-ops/entityId))
+
+  (relation :shinkansen-rolling-stock-ops/traversesTrackSegment
     (:from :shinkansen-rolling-stock-ops/ServiceSchedule)
     (:to :shinkansen-rolling-stock-ops/TrackSegment)
     (:foreign-key :shinkansen-rolling-stock-ops/entityId))
 
-  (relation :shinkansen-rolling-stock-ops/servicedByStation
-    (:from :shinkansen-rolling-stock-ops/TrackSegment)
+  (relation :shinkansen-rolling-stock-ops/departsFromStation
+    (:from :shinkansen-rolling-stock-ops/ServiceSchedule)
     (:to :shinkansen-rolling-stock-ops/StationFacility)
     (:foreign-key :shinkansen-rolling-stock-ops/entityId))
 
-  (relation :shinkansen-rolling-stock-ops/maintenanceForVehicle
-    (:from :shinkansen-rolling-stock-ops/MaintenanceRecord)
-    (:to :shinkansen-rolling-stock-ops/RollingStock)
-    (:foreign-key :shinkansen-rolling-stock-ops/entityId))
-
-  (relation :shinkansen-rolling-stock-ops/crewAssignedTo
+  (relation :shinkansen-rolling-stock-ops/assignedToService
     (:from :shinkansen-rolling-stock-ops/OperatorAssignment)
     (:to :shinkansen-rolling-stock-ops/ServiceSchedule)
     (:foreign-key :shinkansen-rolling-stock-ops/entityId))
+
+  (cross-relation :shinkansen-rolling-stock-ops/shinkansenRollingStockOpsToRepositoryAnchor
+    (:from :shinkansen-rolling-stock-ops/RollingStock)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :shinkansen-rolling-stock-ops/repositoryAnchorId))
+
+  (cross-relation :shinkansen-rolling-stock-ops/shinkansenRollingStockOpsToCanonicalParent
+    (:from :shinkansen-rolling-stock-ops/RollingStock)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :shinkansen-rolling-stock-ops/canonicalTargetId))
 
   (action :shinkansen-rolling-stock-ops/register-rolling-stock
     (:target :shinkansen-rolling-stock-ops/RollingStock)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Register a new Shinkansen vehicle into the fleet management system."))
-
-  (action :shinkansen-rolling-stock-ops/update-service-status
-    (:target :shinkansen-rolling-stock-ops/ServiceSchedule)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Change the operational status of a scheduled train service."))
+    (:meaning "Registers a new Shinkansen trainset in the fleet registry with initial operational status."))
 
   (action :shinkansen-rolling-stock-ops/log-maintenance-event
     (:target :shinkansen-rolling-stock-ops/MaintenanceRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Record a maintenance activity performed on a rolling stock vehicle."))
+    (:meaning "Records a maintenance event against a rolling stock unit, capturing duration, cost, and criticality."))
 
   (action :shinkansen-rolling-stock-ops/assign-crew-member
     (:target :shinkansen-rolling-stock-ops/OperatorAssignment)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Assign a crew member to a specific service schedule."))
+    (:meaning "Assigns a crew member to a rolling stock unit or service with a defined role and expiration."))
+
+  (action :shinkansen-rolling-stock-ops/update-service-status
+    (:target :shinkansen-rolling-stock-ops/ServiceSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the operational status of a scheduled service (onTime, delayed, cancelled)."))
 
   (action :shinkansen-rolling-stock-ops/deactivate-track-segment
     (:target :shinkansen-rolling-stock-ops/TrackSegment)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a track segment as unavailable for service due to construction or incident."))
+    (:meaning "Sets a track segment to inactive status, typically for planned maintenance or emergency closure."))
 
 )
